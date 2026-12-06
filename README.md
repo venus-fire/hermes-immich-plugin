@@ -43,12 +43,22 @@ git clone https://github.com/venus-fire/hermes-immich-plugin ~/Projects/hermes-i
 ln -s ~/Projects/hermes-immich-plugin ~/.hermes/plugins/immich
 ```
 
-Then enable it and restart Hermes, since plugins load at process start:
+Then enable it in two places, because a plugin and its toolset are separate switches:
 
 ```
-hermes plugins enable immich
+hermes plugins enable immich     # loads the plugin module and its skill
+hermes tools enable immich       # adds the toolset to platform_toolsets.cli
 hermes plugins doctor immich
 ```
+
+Both take effect at process start, so restart the gateway and the desktop app after the
+change. A long-running gateway keeps the plugin list it discovered when it booted, and
+until it restarts the tools exist only on disk.
+
+Plugin tools are deferred by default: once loaded they appear in the `tool_search`
+catalog rather than in the model's standing tool list, so the agent finds `immich_search`
+by searching for it. That is Hermes's normal treatment for plugin and MCP tools, not a
+misconfiguration.
 
 ## Configuration
 

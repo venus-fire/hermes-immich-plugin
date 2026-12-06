@@ -27,6 +27,21 @@ active profile's `.env`, so a profile override works without a code change.
     hermes plugins doctor ~/.hermes/plugins/immich     # import + registration, isolated
     hermes plugins validate ~/.hermes/plugins/immich   # catalog admission checks
     hermes plugins list --plain --no-bundled           # shows enabled state
+    hermes tools list | grep immich                    # shows the toolset switch
+
+Registration is not the same as exposure. A plugin toolset also has to be in
+`platform_toolsets.cli`; `hermes tools enable immich` writes that. After both, a fresh
+process lists the six tools. To check exposure without restarting anything, compute the
+catalog a session would get:
+
+    python3 -c "import sys; sys.path.insert(0, '<site-packages>'); \
+      from hermes_cli.plugins import discover_plugins; discover_plugins(); \
+      import model_tools; print([t['function']['name'] for t in \
+      model_tools.get_tool_definitions(quiet_mode=True) if t['function']['name'].startswith('immich')])"
+
+A long-running gateway serves `hermes chat -q` and the desktop app, so it holds the
+plugin list it discovered at boot. Testing against it before `hermes gateway restart`
+proves nothing about the new plugin.
 
 Handler-level check without a model turn:
 
