@@ -142,6 +142,21 @@ Enabling through config sidesteps admission and produces the same state:
 hermes config set plugins.enabled '["herdr-agent-state","immich"]'
 ```
 
+The same bug blocks `hermes plugins disable`, so a plugin stays enabled until config is
+edited. `hermes tools enable` is unaffected, because it does not run admission.
+
+To make the plugin live in a running gateway without restarting it, ask the activation
+helper to reload it:
+
+```
+python -c "from hermes_cli.plugins_activation import activate_plugin_now; \
+  print(activate_plugin_now('immich', in_process=False))"
+```
+
+It should report `gateway_reloaded: True` and list the six tools as deferred. A fresh
+session then finds them through `tool_search`. Filed upstream as a comment on
+NousResearch/hermes-agent issue 126711 with this install's evidence.
+
 ## Requirements
 
 Hermes Agent with the plugin system, Python 3.9 or newer, and an Immich server reachable
