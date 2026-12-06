@@ -1,0 +1,15 @@
+name: immich
+version: 0.1.0
+description: "Search, upload to, download from, and inspect a local Immich photo server over its REST API. Uses one persistent API key from IMMICH_API_KEY in .env, so no temporary Postgres rows are needed. Read tools list albums, run metadata or natural-language (smart) search, list people, and report server stats; write tools upload files into albums and download originals back to disk."
+author: venus + hermes
+kind: standalone
+platforms:
+  - linux
+  - macos
+provides_tools:
+  - immich_status
+  - immich_albums
+  - immich_search
+  - immich_people
+  - immich_upload
+  - immich_download
